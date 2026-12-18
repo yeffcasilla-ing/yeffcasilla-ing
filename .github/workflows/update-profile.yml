@@ -1,0 +1,126 @@
+name: Actualizar Perfil Automáticamente
+
+on:
+  schedule:
+    - cron: "0 */6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  generate-snake:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Generar Contribution Snake (oscuro y claro)
+        uses: Platane/snk/svg-only@v3
+        with:
+          github_user_name: yeffcasilla-ing
+          outputs: |
+            dist/github-contribution-grid-snake.svg
+            dist/github-contribution-grid-snake-dark.svg?palette=github-dark
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Publicar SVG en rama output
+        uses: crazy-max/ghaction-github-pages@v4
+        with:
+          target_branch: output
+          build_dir: dist
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+  update-activity:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout main
+        uses: actions/checkout@v4
+
+      - name: Actualizar actividad reciente en README.md
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          node -e '
+          const fs = require("fs");
+          const user = "yeffcasilla-ing";
+          const headers = {
+            "User-Agent": "profile-updater",
+            "Accept": "application/vnd.github+json",
+            "Authorization": `Bearer ${process.env.GITHUB_TOKEN}`
+          };
+
+          async function main() {
+            const [eventsRes, userRes] = await Promise.all([
+              fetch(`https://api.github.com/users/${user}/events/public?per_page=30`, { headers }),
+              fetch(`https://api.github.com/users/${user}`, { headers })
+            ]);
+            const events = await eventsRes.json();
+            const profile = await userRes.json();
+
+            const items = [];
+            for (const ev of (Array.isArray(events) ? events : [])) {
+              if (ev.repo?.name === `${user}/${user}` && ev.type === "PushEvent") continue;
+              const repo = ev.repo?.name || "";
+              const repoShort = repo.replace(`${user}/`, "");
+              const repoUrl = `https://github.com/${repo}`;
+              const date = new Date(ev.created_at).toLocaleDateString("es-DO", { day: "2-digit", month: "short", year: "numeric" });
+
+              let line = null;
+              if (ev.type === "PushEvent") {
+                const count = ev.payload?.size || ev.payload?.commits?.length || 1;
+                line = `- 💻 **Push** (${count} commit${count > 1 ? "s" : ""}) en [**${repoShort}**](${repoUrl}) — _${date}_`;
+              } else if (ev.type === "ReleaseEvent") {
+                const tag = ev.payload?.release?.tag_name || "release";
+                line = `- 🚀 **Lanzamiento ${tag}** publicado en [**${repoShort}**](${repoUrl}/releases) — _${date}_`;
+              } else if (ev.type === "CreateEvent" && ev.payload?.ref_type === "repository") {
+                line = `- 🆕 **Nuevo repositorio** creado: [**${repoShort}**](${repoUrl}) — _${date}_`;
+              } else if (ev.type === "PullRequestEvent") {
+                const action = ev.payload?.action === "closed" ? "cerrado/fusionado" : "abierto";
+                line = `- 🔀 **Pull Request ${action}** en [**${repoShort}**](${repoUrl}) — _${date}_`;
+              } else if (ev.type === "IssuesEvent") {
+                line = `- 📌 **Issue (${ev.payload?.action})** en [**${repoShort}**](${repoUrl}) — _${date}_`;
+              } else if (ev.type === "WatchEvent") {
+                line = `- ⭐ **Estrella** en [**${repo}**](${repoUrl}) — _${date}_`;
+              }
+
+              if (line && !items.includes(line)) items.push(line);
+              if (items.length >= 6) break;
+            }
+
+            const now = new Date();
+            const year = now.getFullYear();
+            const updatedStr = now.toLocaleString("es-DO", {
+              timeZone: "America/Santo_Domingo",
+              day: "2-digit",
+              month: "short",
+              year: "numeric",
+              hour: "2-digit",
+              minute: "2-digit"
+            });
+
+            const block = [
+              `<!-- ACTIVITY:START -->`,
+              `> 🔄 **Actividad automática (${year})** · **${profile.public_repos ?? 0}** repos públicos · Última actualización: _${updatedStr} (RD)_`,
+              ``,
+              ...(items.length ? items : [`- ✨ Sin actividad pública reciente registrada aún.`]),
+              `<!-- ACTIVITY:END -->`
+            ].join("\n");
+
+            const readme = fs.readFileSync("README.md", "utf8");
+            const updated = readme.replace(/<!-- ACTIVITY:START -->[\s\S]*?<!-- ACTIVITY:END -->/, block);
+            if (updated !== readme) {
+              fs.writeFileSync("README.md", updated, "utf8");
+              console.log("README.md updated with latest activity.");
+            } else {
+              console.log("No changes to README.md.");
+            }
+          }
+          main().catch(err => { console.error(err); process.exit(1); });
+          '
+
+      - name: Guardar cambios en README.md
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add README.md
+          git diff --staged --quiet || (git commit -m "chore: actualizar actividad reciente automáticamente" && git push)
