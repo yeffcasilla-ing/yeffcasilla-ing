@@ -138,6 +138,28 @@ const yeferson = {
 
 ---
 
+### ⚡ Actividad Reciente (Actualización Automática)
+
+<!-- ACTIVITY:START -->
+> 🔄 Actualizando actividad reciente automáticamente vía GitHub Actions...
+<!-- ACTIVITY:END -->
+
+---
+
+<div align="center">
+
+### 🐍 Contribuciones del Año
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/yeffcasilla-ing/yeffcasilla-ing/output/github-contribution-grid-snake-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/yeffcasilla-ing/yeffcasilla-ing/output/github-contribution-grid-snake.svg" />
+  <img alt="Gráfico animado de contribuciones" src="https://raw.githubusercontent.com/yeffcasilla-ing/yeffcasilla-ing/output/github-contribution-grid-snake-dark.svg" />
+</picture>
+
+</div>
+
+---
+
 <div align="center">
 
 ### 📊 Estadísticas de GitHub
