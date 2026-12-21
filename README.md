@@ -150,14 +150,14 @@ const yeferson = {
 ### ⚡ Actividad Reciente (Actualización Automática)
 
 <!-- ACTIVITY:START -->
-> 🔄 **Actividad automática (2026)** · **7** repos públicos · Última actualización: _21 dic de 2026, 10:14 a. m. (RD)_
+> 🔄 **Actividad automática (2026)** · **7** repos públicos · Última actualización: _21 dic de 2026, 01:44 p. m. (RD)_
 
-- 💻 **Push** (1 commit) en [**GomeraSRL**](https://github.com/yeffcasilla-ing/GomeraSRL) — _19 dic de 2026_
-- 💻 **Push** (1 commit) en [**yeferson-portfolio**](https://github.com/yeffcasilla-ing/yeferson-portfolio) — _19 dic de 2026_
-- 💻 **Push** (1 commit) en [**your-trip-guide-61**](https://github.com/yeffcasilla-ing/your-trip-guide-61) — _19 dic de 2026_
-- 💻 **Push** (1 commit) en [**smart-route-navigator**](https://github.com/yeffcasilla-ing/smart-route-navigator) — _19 dic de 2026_
-- 💻 **Push** (1 commit) en [**simulacion-paso-peatonal**](https://github.com/yeffcasilla-ing/simulacion-paso-peatonal) — _19 dic de 2026_
-- 🚀 **Lanzamiento v1.1.0** publicado en [**smart-route-navigator**](https://github.com/yeffcasilla-ing/smart-route-navigator/releases) — _19 dic de 2026_
+- 🔀 **Pull Request abierto** en [**yeffcasilla-ing**](https://github.com/yeffcasilla-ing/yeffcasilla-ing) — _21 dic de 2026_
+- 🚀 **Lanzamiento v1.0.0** publicado en [**simulacion-parqueo**](https://github.com/yeffcasilla-ing/simulacion-parqueo/releases) — _21 dic de 2026_
+- 🔀 **Pull Request abierto** en [**simulacion-parqueo**](https://github.com/yeffcasilla-ing/simulacion-parqueo) — _21 dic de 2026_
+- 🚀 **Lanzamiento v1.1.0** publicado en [**simulacion-paso-peatonal**](https://github.com/yeffcasilla-ing/simulacion-paso-peatonal/releases) — _21 dic de 2026_
+- 🔀 **Pull Request abierto** en [**simulacion-paso-peatonal**](https://github.com/yeffcasilla-ing/simulacion-paso-peatonal) — _21 dic de 2026_
+- 🚀 **Lanzamiento v1.2.0** publicado en [**GomeraSRL**](https://github.com/yeffcasilla-ing/GomeraSRL/releases) — _21 dic de 2026_
 <!-- ACTIVITY:END -->
 
 ---
