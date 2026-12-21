@@ -76,8 +76,8 @@ const yeferson = {
       <a href="https://yeffcasilla-ing.github.io/yeferson-portfolio/">
         <img src="https://img.shields.io/badge/VER_EN_VIVO-06B6D4?style=flat-square&logo=vercel&logoColor=white" />
       </a>
-      <a href="https://github.com/yeffcasilla-ing/yeferson-portfolio/releases/tag/v1.0.0">
-        <img src="https://img.shields.io/badge/RELEASE_v1.0.0-1E293B?style=flat-square" />
+      <a href="https://github.com/yeffcasilla-ing/yeferson-portfolio/releases/tag/v1.1.0">
+        <img src="https://img.shields.io/badge/RELEASE_v1.1.0-1E293B?style=flat-square" />
       </a>
     </td>
     <td width="50%" valign="top">
@@ -88,8 +88,8 @@ const yeferson = {
         <img src="https://img.shields.io/badge/Fullstack-0F172A?style=flat-square" />
         <img src="https://img.shields.io/badge/GPS_%26_Maps-06B6D4?style=flat-square" />
       </p>
-      <a href="https://github.com/yeffcasilla-ing/smart-route-navigator/releases/tag/v1.0.0">
-        <img src="https://img.shields.io/badge/RELEASE_v1.0.0-1E293B?style=flat-square" />
+      <a href="https://github.com/yeffcasilla-ing/smart-route-navigator/releases/tag/v1.1.0">
+        <img src="https://img.shields.io/badge/RELEASE_v1.1.0-1E293B?style=flat-square" />
       </a>
     </td>
   </tr>
@@ -102,17 +102,20 @@ const yeferson = {
         <img src="https://img.shields.io/badge/TypeScript-3178C6?style=flat-square&logo=typescript&logoColor=white" />
         <img src="https://img.shields.io/badge/Tailwind_CSS-06B6D4?style=flat-square&logo=tailwindcss&logoColor=white" />
       </p>
+      <a href="https://github.com/yeffcasilla-ing/your-trip-guide-61/releases/tag/v1.0.0">
+        <img src="https://img.shields.io/badge/RELEASE_v1.0.0-1E293B?style=flat-square" />
+      </a>
     </td>
     <td width="50%" valign="top">
       <h4>📦 <a href="https://github.com/yeffcasilla-ing/GomeraSRL">GomeraSRL</a></h4>
-      <p>Sistema web completo de gestión de inventario y control operativo desarrollado a medida para Gomera SRL.</p>
+      <p>Sistema de Gestión de Inventario y control operativo desarrollado a medida en PHP 8 y MySQL 8 para GomeraRD SRL (con instalador Windows).</p>
       <p>
         <img src="https://img.shields.io/badge/PHP-777BB4?style=flat-square&logo=php&logoColor=white" />
         <img src="https://img.shields.io/badge/MySQL-4479A1?style=flat-square&logo=mysql&logoColor=white" />
         <img src="https://img.shields.io/badge/Web_App-1E293B?style=flat-square" />
       </p>
-      <a href="https://github.com/yeffcasilla-ing/GomeraSRL/releases/tag/v1.0.0">
-        <img src="https://img.shields.io/badge/RELEASE_v1.0.0-1E293B?style=flat-square" />
+      <a href="https://github.com/yeffcasilla-ing/GomeraSRL/releases/tag/v1.2.0">
+        <img src="https://img.shields.io/badge/RELEASE_v1.2.0-1E293B?style=flat-square" />
       </a>
     </td>
   </tr>
@@ -124,6 +127,9 @@ const yeferson = {
         <img src="https://img.shields.io/badge/C%23-239120?style=flat-square&logo=csharp&logoColor=white" />
         <img src="https://img.shields.io/badge/.NET_WinForms-512BD4?style=flat-square&logo=dotnet&logoColor=white" />
       </p>
+      <a href="https://github.com/yeffcasilla-ing/simulacion-paso-peatonal/releases/tag/v1.1.0">
+        <img src="https://img.shields.io/badge/RELEASE_v1.1.0-1E293B?style=flat-square" />
+      </a>
     </td>
     <td width="50%" valign="top">
       <h4>🅿️ <a href="https://github.com/yeffcasilla-ing/simulacion-parqueo">simulacion-parqueo</a></h4>
@@ -132,6 +138,9 @@ const yeferson = {
         <img src="https://img.shields.io/badge/C%23-239120?style=flat-square&logo=csharp&logoColor=white" />
         <img src="https://img.shields.io/badge/.NET_WinForms-512BD4?style=flat-square&logo=dotnet&logoColor=white" />
       </p>
+      <a href="https://github.com/yeffcasilla-ing/simulacion-parqueo/releases/tag/v1.0.0">
+        <img src="https://img.shields.io/badge/RELEASE_v1.0.0-1E293B?style=flat-square" />
+      </a>
     </td>
   </tr>
 </table>
